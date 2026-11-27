@@ -1,0 +1,149 @@
+
+.container {
+    padding: 20px;
+}
+
+.customer-name {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 16px;
+}
+
+.score-section {
+    text-align: center;
+    padding: 22px;
+    background: #f8fafc;
+    border-radius: 14px;
+}
+
+.score-number {
+    font-size: 58px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.score-range {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.gauge-container {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.risk {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.excellent {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.good {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.fair {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.neutral {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.recommendation {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+}
+
+.recommendation strong {
+    color: #1e3a8a;
+    font-size: 14px;
+}
+
+.recommendation p {
+    color: #334155;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.bands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 20px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.dot {
+    display: inline-block;
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.excellent-dot {
+    background: #22c55e;
+}
+
+.good-dot {
+    background: #3b82f6;
+}
+
+.fair-dot {
+    background: #f59e0b;
+}
+
+.high-dot {
+    background: #ef4444;
+}
+
+.empty {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+.disclaimer {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+@media (max-width: 500px) {
+    .bands {
+        grid-template-columns: 1fr;
+    }
+}

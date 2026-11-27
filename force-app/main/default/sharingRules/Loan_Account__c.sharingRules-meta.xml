@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Share_Pune_Collection_Loans</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>Share Pune Collection Loans</label>
+        <sharedTo>
+            <group>Pune_Collection_Agents</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Collection_City__c</field>
+            <operation>equals</operation>
+            <value>Pune</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Active_Collection__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

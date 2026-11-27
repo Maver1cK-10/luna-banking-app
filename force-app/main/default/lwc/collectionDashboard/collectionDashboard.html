@@ -1,0 +1,129 @@
+
+<template>
+    <lightning-card
+        title="Luna Collection Dashboard"
+        icon-name="standard:case">
+
+        <lightning-button
+            slot="actions"
+            label="Refresh"
+            icon-name="utility:refresh"
+            onclick={handleRefresh}>
+        </lightning-button>
+
+        <div class="container">
+
+            <div class="summary">
+
+                <div class="stat total">
+                    <span>Total Collection Cases</span>
+                    <strong>{totalCases}</strong>
+                </div>
+
+                <div class="stat amount">
+                    <span>Total Overdue Amount</span>
+                    <strong>
+                        <lightning-formatted-number
+                            value={totalOverdue}
+                            format-style="currency"
+                            currency-code="USD">
+                        </lightning-formatted-number>
+                    </strong>
+                </div>
+
+                <div class="stat critical">
+                    <span>NPA Cases</span>
+                    <strong>{npaCases}</strong>
+                </div>
+
+                <div class="stat risk">
+                    <span>High Risk Cases</span>
+                    <strong>{highRiskCases}</strong>
+                </div>
+
+                <div class="stat early">
+                    <span>Early Overdue</span>
+                    <strong>{earlyOverdueCases}</strong>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <h2>Collection Case Register</h2>
+                <p>Search, filter and sort collection records</p>
+            </div>
+
+            <div class="filters">
+
+                <lightning-input
+                    type="search"
+                    label="Search Collection Cases"
+                    placeholder="Case number or loan account"
+                    value={searchTerm}
+                    onchange={handleSearch}>
+                </lightning-input>
+
+                <lightning-combobox
+                    label="Filter by Risk"
+                    value={selectedRisk}
+                    options={riskOptions}
+                    onchange={handleRiskChange}>
+                </lightning-combobox>
+
+                <lightning-button
+                    label="Reset Filters"
+                    icon-name="utility:clear"
+                    onclick={handleReset}>
+                </lightning-button>
+
+            </div>
+
+            <div class="result-count">
+                Showing {filteredCount} of {totalCases} cases
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="loading-area">
+                    <lightning-spinner
+                        alternative-text="Loading collection cases"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="error">
+                    Unable to load collection records.
+                    Verify Apex class and field permissions.
+                </div>
+            </template>
+
+            <template lwc:elseif={hasRecords}>
+                <div class="table-container">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={filteredCases}
+                        columns={columns}
+                        sorted-by={sortBy}
+                        sorted-direction={sortDirection}
+                        onsort={handleSort}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <div class="empty">
+                    No collection cases match the selected filters.
+                </div>
+            </template>
+
+            <p class="footnote">
+                Showing up to 200 accessible collection cases.
+                KPIs cover the retrieved cases only.
+                Risk categories are for project demonstration.
+            </p>
+
+        </div>
+    </lightning-card>
+</template>

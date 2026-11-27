@@ -1,0 +1,127 @@
+
+<template>
+    <lightning-card
+        title="Luna Loan Application Tracker"
+        icon-name="standard:opportunity">
+
+        <div class="tracker">
+
+            <template lwc:if={application}>
+
+                <div class="header">
+                    <div>
+                        <p class="eyebrow">LOAN APPLICATION</p>
+                        <h2>{applicationName}</h2>
+                    </div>
+
+                    <span class={statusClass}>
+                        {status}
+                    </span>
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <span>Loan Type</span>
+                        <strong>{loanType}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Loan Amount</span>
+                        <strong>
+                            <lightning-formatted-number
+                                value={amount}
+                                format-style="currency"
+                                currency-code="INR">
+                            </lightning-formatted-number>
+                        </strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Approval Level</span>
+                        <strong>{approvalLevel}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Current Status</span>
+                        <strong>{status}</strong>
+                    </div>
+
+                </div>
+
+                <template lwc:if={isRejected}>
+                    <div class="rejected">
+                        Application Rejected
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <div class="progress-section">
+
+                        <p class="section-title">
+                            Loan Progress
+                        </p>
+
+                        <lightning-progress-indicator
+                            current-step={currentStep}
+                            type="path"
+                            variant="base">
+
+                            <lightning-progress-step
+                                label="Draft"
+                                value="Draft">
+                            </lightning-progress-step>
+
+                            <lightning-progress-step
+                                label="Submitted"
+                                value="Submitted">
+                            </lightning-progress-step>
+
+                            <lightning-progress-step
+                                label="Review"
+                                value="Under Review">
+                            </lightning-progress-step>
+
+                            <lightning-progress-step
+                                label="Approved"
+                                value="Approved">
+                            </lightning-progress-step>
+
+                            <lightning-progress-step
+                                label="Sanctioned"
+                                value="Sanctioned">
+                            </lightning-progress-step>
+
+                            <lightning-progress-step
+                                label="Disbursed"
+                                value="Disbursed">
+                            </lightning-progress-step>
+
+                        </lightning-progress-indicator>
+
+                    </div>
+                </template>
+
+                <div class="next-step">
+                    <strong>Next Step</strong>
+                    <p>{nextStep}</p>
+                </div>
+
+            </template>
+
+            <template lwc:elseif={error}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    Unable to load loan application data.
+                </div>
+            </template>
+
+            <template lwc:else>
+                <lightning-spinner
+                    alternative-text="Loading loan application">
+                </lightning-spinner>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

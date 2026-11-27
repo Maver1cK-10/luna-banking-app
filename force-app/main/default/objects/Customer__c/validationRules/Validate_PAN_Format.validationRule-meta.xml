@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_PAN_Format</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(PAN__c)),
+    NOT(
+        REGEX(
+            PAN__c,
+            &quot;[A-Z]{5}[0-9]{4}[A-Z]&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>PAN__c</errorDisplayField>
+    <errorMessage>Enter a valid PAN in AAAAA9999A format.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_NPA__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Loan classified as NPA after more than 90 days overdue</description>
+    <label>NPA</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

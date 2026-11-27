@@ -1,0 +1,77 @@
+<template>
+    <lightning-card
+        title="Luna EMI Calendar"
+        icon-name="standard:date_input">
+
+        <lightning-button
+            slot="actions"
+            label="Refresh"
+            icon-name="utility:refresh"
+            onclick={handleRefresh}>
+        </lightning-button>
+
+        <div class="container">
+
+            <div class="summary">
+
+                <div class="stat">
+                    <span>Total EMIs</span>
+                    <strong>{totalEMIs}</strong>
+                </div>
+
+                <div class="stat paid">
+                    <span>Paid</span>
+                    <strong>{paidCount}</strong>
+                </div>
+
+                <div class="stat overdue">
+                    <span>Overdue</span>
+                    <strong>{overdueCount}</strong>
+                </div>
+
+                <div class="stat upcoming">
+                    <span>Upcoming</span>
+                    <strong>{upcomingCount}</strong>
+                </div>
+
+                <div class="stat partial">
+                    <span>Partially Paid</span>
+                    <strong>{partiallyPaidCount}</strong>
+                </div>
+
+            </div>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading EMI records"
+                    size="small">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="error">
+                    Unable to load EMI records.
+                    Check Apex controller permissions.
+                </div>
+            </template>
+
+            <template lwc:elseif={hasRecords}>
+                <div class="table-container">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={emiRecords}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <div class="empty">
+                    No EMI records found for this loan account.
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

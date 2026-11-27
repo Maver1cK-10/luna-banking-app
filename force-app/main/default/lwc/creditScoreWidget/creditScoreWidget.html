@@ -1,0 +1,104 @@
+
+<template>
+    <lightning-card
+        title="Luna Credit Score"
+        icon-name="standard:scorecard">
+
+        <div class="container">
+
+            <template lwc:if={customer}>
+
+                <div class="customer-name">
+                    {customerName}
+                </div>
+
+                <template lwc:if={hasScore}>
+
+                    <div class="score-section">
+
+                        <div class="score-number">
+                            {score}
+                        </div>
+
+                        <div class="score-range">
+                            Credit Score / 900
+                        </div>
+
+                        <div class="gauge-container">
+                            <lightning-progress-bar
+                                value={scorePercent}
+                                size="large">
+                            </lightning-progress-bar>
+                        </div>
+
+                        <div class="range-labels">
+                            <span>300</span>
+                            <span>600</span>
+                            <span>900</span>
+                        </div>
+
+                        <div class={badgeClass}>
+                            {riskBand}
+                        </div>
+
+                    </div>
+
+                </template>
+
+                <template lwc:else>
+                    <div class="empty">
+                        Credit score not available.
+                    </div>
+                </template>
+
+                <div class="recommendation">
+                    <strong>Credit Profile Guidance</strong>
+                    <p>{recommendation}</p>
+                </div>
+
+                <div class="bands">
+                    <div>
+                        <span class="dot excellent-dot"></span>
+                        750–900 Excellent
+                    </div>
+
+                    <div>
+                        <span class="dot good-dot"></span>
+                        700–749 Good
+                    </div>
+
+                    <div>
+                        <span class="dot fair-dot"></span>
+                        650–699 Fair
+                    </div>
+
+                    <div>
+                        <span class="dot high-dot"></span>
+                        Below 650 High Risk
+                    </div>
+                </div>
+
+                <p class="disclaimer">
+                    Demonstration scoring bands.
+                    Not an official credit bureau rating.
+                </p>
+
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="empty">
+                    Unable to load the customer credit score.
+                </div>
+            </template>
+
+            <template lwc:else>
+                <lightning-spinner
+                    alternative-text="Loading credit score"
+                    size="small">
+                </lightning-spinner>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
